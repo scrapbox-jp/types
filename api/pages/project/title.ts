@@ -1,6 +1,7 @@
 import type {
   BaseLine,
   BasePage,
+  CommitId,
   StringLc,
   UnixTime,
   UserId,
@@ -19,6 +20,11 @@ export interface User {
 
   /** profile image URL */
   photo: string;
+}
+
+/** user reference information embedded in page JSON */
+export interface UserRef {
+  id: UserId;
 }
 
 /** user detailed information */
@@ -132,20 +138,22 @@ export type TranslationLanguage =
   | "UK"
   | "ZH";
 
-/** page information
+/** fields common to all page JSON responses from /api/pages/v2/:projectname/:title
  *
- * @typeParam HasInfoboxDefinition Whether the page includes the infobox definition
+ * `commitId`, `charsCount`, and `linesCount` only exist on persistent pages.
  */
-export interface Page<HasInfoboxDefinition extends boolean = false>
-  extends BasePage {
+export interface PageBase extends Omit<BasePage, "commitId"> {
   /** APIを叩いたuserの最終アクセス日時。
    *
    * おそらくこの値を元にテロメアの未読/既読の判別をしている
    */
   lastAccessed: UnixTime | null;
 
-  /** 生成されたPage historyの数 */
-  snapshotCount: number;
+  /** 生成されたPage historyの数
+   *
+   * 一部のプロジェクトでは省略される
+   */
+  snapshotCount?: number;
 
   /** 空リンクだと`false` */
   persistent: boolean;
@@ -156,83 +164,68 @@ export interface Page<HasInfoboxDefinition extends boolean = false>
   /** ページ内のリンク */
   links: string[];
 
+  /** ページ内のリンク（小文字化済み） */
+  linksLc: StringLc[];
+
   /** ページ内の外部プロジェクトリンク */
   projectLinks: string[];
 
+  /** ページ内の外部プロジェクトリンク（小文字化済み） */
+  projectLinksLc: StringLc[];
+
   /** ページ内のアイコン */
   icons: string[];
+
+  /** ページ内のアイコン（小文字化済み） */
+  iconsLc: StringLc[];
 
   helpfeels: string[];
 
   /** ページ内に含まれる、scrapbox.ioにアップロードしたファイルのfile id */
   files: string[];
 
-  infoboxDefinition: HasInfoboxDefinition extends true ? string[] : [];
+  /** Infoboxの定義。Infoboxがない場合は空配列 */
+  infoboxDefinition: string[];
 
   infoboxResult: InfoboxResult[];
 
   infoboxDisableLinks: string[];
 
-  /** 関連ページリスト */
-  relatedPages: RelatedPages<HasInfoboxDefinition>;
-
   /** ページを作成したユーザー */
-  user: User | null;
+  user: UserRef | null;
 
   /** 最後にページを更新したユーザー */
-  lastUpdateUser: User | null;
+  lastUpdateUser: UserRef | null;
 
   /** ページを編集したユーザー */
-  users: {
-    id: UserId;
-  }[];
+  users: UserRef[];
+}
 
-  /** ページを編集したユーザーのうち、`user`以外の人 */
-  collaborators: User[];
+/** a persistent page that exists in the project */
+export interface PersistentPage extends PageBase {
+  persistent: true;
+
+  /** latest edit commit id */
+  commitId: CommitId;
 
   charsCount: number;
 
   linesCount: number;
 }
 
-/** A page with infobox definition */
-export type PageWithInfoboxDefinition = Page<true>;
-
-/** A page without infobox definition */
-export type PageWithoutInfoboxDefinition = Page<false>;
-
-export interface RelatedPages<HasInfoboxDefinition extends boolean = false> {
-  /** 1 hop links */
-  links1hop:
-    (HasInfoboxDefinition extends true ? Omit<RelatedPage, "descriptions">
-      : RelatedPage)[];
-
-  /** 2 hop links */
-  links2hop:
-    (HasInfoboxDefinition extends true ? Omit<RelatedPage, "descriptions">
-      : RelatedPage)[];
-
-  /** external links */
-  projectLinks1hop: ProjectRelatedPage[];
-
-  /** `true` if there are pages or icons that reference this page */
-  hasBackLinksOrIcons: boolean;
-
-  fatHeadwordsLc: string[];
-
-  hiddenHeadwordsLc: string[];
-
-  /** 2 hop searchのquery */
-  search: string;
-
-  /** 全文検索エンジンの名前 */
-  searchBackend: string;
-
-  charsCount: {
-    links1hop: number;
-    links2hop: number;
-  };
+/** a non-persistent page template returned for a non-existent title in a private project */
+export interface NonPersistentPage extends PageBase {
+  persistent: false;
 }
+
+/** page information returned by /api/pages/v2/:projectname/:title */
+export type Page = PersistentPage | NonPersistentPage;
+
+/** @deprecated Use {@linkcode Page} instead. v2 page JSON always has `infoboxDefinition` (an empty array when there is no infobox). */
+export type PageWithInfoboxDefinition = Page;
+
+/** @deprecated Use {@linkcode Page} instead. */
+export type PageWithoutInfoboxDefinition = Page;
 
 export interface InfoboxResult {
   title: string;
@@ -251,7 +244,6 @@ export interface RelatedPage extends
     | "id"
     | "title"
     | "image"
-    | "descriptions"
     | "linked"
     | "pageRank"
     | "created"
@@ -261,6 +253,12 @@ export interface RelatedPage extends
   /** page title */
   titleLc: StringLc;
 
+  /** page thumbnail text
+   *
+   * omitted in some responses, such as links1hop for a page with an infobox
+   */
+  descriptions?: string[];
+
   /**
    * links1hopの場合：ページ内の全てのリンク
    *
@@ -268,13 +266,22 @@ export interface RelatedPage extends
    */
   linksLc: StringLc[];
 
+  infoboxDefinition?: string[];
+
   infoboxResult?: InfoboxResult[];
 
   infoboxDisableLinks?: string[];
 
   charsCount: number;
 
-  lastAccessed: number;
+  /** ページを作成したユーザー */
+  user: UserRef | null;
+
+  /** 最後にページを更新したユーザー */
+  lastUpdateUser: UserRef | null;
+
+  /** ページを編集したユーザー */
+  users: UserRef[];
 
   search?: SearchQuery;
 }
@@ -294,8 +301,17 @@ export interface ProjectRelatedPage extends
   /** page title */
   titleLc: StringLc;
 
-  created: number | null;
+  created: UnixTime | null;
 
   /** project name */
   projectName: string;
+
+  /** ページを作成したユーザー */
+  user: UserRef | null;
+
+  /** 最後にページを更新したユーザー */
+  lastUpdateUser: UserRef | null;
+
+  /** ページを編集したユーザー */
+  users: UserRef[];
 }

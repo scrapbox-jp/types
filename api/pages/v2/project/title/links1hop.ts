@@ -1,4 +1,5 @@
-import type { RelatedPage, User } from "../../../project/title.ts";
+import type { RelatedPage } from "../../../project/title.ts";
+import type { Pagination } from "./pagination.ts";
 
 /** the response type of /api/pages/v2/:projectname/:title/links1hop */
 export interface Links1hopResponse {
@@ -15,22 +16,8 @@ export interface Links1hopResponse {
   /** synonyms */
   synonyms: string[];
   /** pagination info */
-  pagination: {
-    /** the maximum number of entries per page */
-    perPage: number;
-    /** the total number of entries */
-    total: number;
-    /** `true` if there are more pages */
-    hasNext: boolean;
-    /** cursor id for the next page. set to `null` if there are no more pages */
-    nextId: string | null;
-  };
+  pagination: Pagination;
 }
 
 /** a 1-hop neighboring page */
-export interface Link1HopPage extends RelatedPage {
-  infoboxDefinition?: string[];
-  user: Pick<User, "id"> | null;
-  lastUpdateUser: Pick<User, "id"> | null;
-  users: Pick<User, "id">[];
-}
+export type Link1HopPage = RelatedPage;

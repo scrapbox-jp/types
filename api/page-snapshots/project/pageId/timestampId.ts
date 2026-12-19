@@ -1,5 +1,5 @@
 import type { BaseLine, BasePage, UnixTime } from "../../../../base.ts";
-import type { User } from "../../../pages/project/title.ts";
+import type { UserRef } from "../../../pages/project/title.ts";
 
 /** the response type of /api/page-snapshots/:projectname/:pageid/:timestampid */
 export interface PageSnapshotResult {
@@ -9,8 +9,8 @@ export interface PageSnapshotResult {
 }
 
 export interface PageWithSnapshot extends BasePage {
-  user: Pick<User, "id">;
-  lastupdateUser: Pick<User, "id"> | null;
+  user: UserRef;
+  lastupdateUser: UserRef | null;
 }
 
 /** a page snapshot */
