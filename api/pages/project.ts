@@ -1,4 +1,4 @@
-import type { BasePage, UserId } from "../../base.ts";
+import type { BasePage, UserRef } from "../../base.ts";
 
 /** the response type of https://scrpabox.io/api/pages/:projectname */
 export interface PageList {
@@ -34,19 +34,13 @@ export interface PageSummary extends
     | "linked"
   > {
   /** the user who created the page (maybe) */
-  user: {
-    id: UserId;
-  } | null;
+  user: UserRef | null;
 
   /** the user who last updated the page (maybe) */
-  lastUpdateUser: {
-    id: UserId;
-  } | null;
+  lastUpdateUser: UserRef | null;
 
   /** the users who edited the page */
-  users: {
-    id: UserId;
-  }[];
+  users: UserRef[];
 
   /** The total number of lines in the page */
   linesCount: number;

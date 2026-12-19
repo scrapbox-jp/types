@@ -1,6 +1,6 @@
 import type { BaseLine, StringLc } from "../../../base.ts";
 import type { ExportDataBase } from "../../page-data/export/project.ts";
-import type { Page } from "../../pages/project/title.ts";
+import type { Page } from "../../pages/v2/project/title.ts";
 
 /** page data to be backed up */
 export interface BackupedPage

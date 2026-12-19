@@ -1,5 +1,4 @@
-import type { UnixTime } from "../../../../../base.ts";
-import type { User } from "../../title.ts";
+import type { UnixTime, UserRef } from "../../../../../base.ts";
 
 /** the response type of /api/pages/:projectname/search/vector/titles */
 export interface VectorSearchResult {
@@ -29,9 +28,9 @@ export interface VectorSearchPageWithEntity {
   linked: number;
   exists: true;
   id: string;
-  user: Pick<User, "id"> | null;
-  lastUpdateUser: Pick<User, "id"> | null;
-  users: Pick<User, "id">[];
+  user: UserRef | null;
+  lastUpdateUser: UserRef | null;
+  users: UserRef[];
   views: number;
   created: UnixTime;
   updated: UnixTime;

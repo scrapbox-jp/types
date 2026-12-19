@@ -1,5 +1,5 @@
 import type { ProjectId } from "../../../base.ts";
-import type { Page } from "../../pages/project/title.ts";
+import type { Page } from "../../pages/v2/project/title.ts";
 
 /** The response type of /api/deleted-pages/:projectname/:pageid */
 export interface DeletedPage

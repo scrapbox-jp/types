@@ -1,5 +1,5 @@
 import type { BaseLine, UnixTime } from "../../../base.ts";
-import type { Page, UserInfo } from "../../pages/project/title.ts";
+import type { Page, UserInfo } from "../../pages/v2/project/title.ts";
 
 /** page data when exported */
 export interface ExportedPage<hasMetadata extends true | false = false>
