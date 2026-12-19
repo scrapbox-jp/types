@@ -1,5 +1,9 @@
-import type { BaseLine, BasePage, UnixTime } from "../../../../base.ts";
-import type { UserRef } from "../../../pages/project/title.ts";
+import type {
+  BaseLine,
+  BasePage,
+  UnixTime,
+  UserRef,
+} from "../../../../base.ts";
 
 /** the response type of /api/page-snapshots/:projectname/:pageid/:timestampid */
 export interface PageSnapshotResult {

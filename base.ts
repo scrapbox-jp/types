@@ -12,9 +12,7 @@ export interface BaseLine {
    *
    * exists when the line has user information embedded
    */
-  user?: {
-    id: UserId;
-  };
+  user?: UserRef;
 
   /** line creation date and time */
   created: UnixTime;
@@ -76,6 +74,11 @@ export interface BasePage {
 
 /** the user id */
 export type UserId = string;
+
+/** user reference information embedded in page JSON */
+export interface UserRef {
+  id: UserId;
+}
 /** the line id */
 export type LineId = string;
 /** the commit id */

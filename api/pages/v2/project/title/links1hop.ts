@@ -1,5 +1,4 @@
-import type { RelatedPage } from "../../../project/title.ts";
-import type { Pagination } from "./pagination.ts";
+import type { RelatedPage, RelatedPagesPagination } from "../title.ts";
 
 /** the response type of /api/pages/v2/:projectname/:title/links1hop */
 export interface Links1hopResponse {
@@ -16,7 +15,7 @@ export interface Links1hopResponse {
   /** synonyms */
   synonyms: string[];
   /** pagination info */
-  pagination: Pagination;
+  pagination: RelatedPagesPagination;
 }
 
 /** a 1-hop neighboring page */

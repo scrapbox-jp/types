@@ -2,11 +2,13 @@ import type {
   BaseLine,
   BasePage,
   CommitId,
+  ProjectId,
   StringLc,
   UnixTime,
   UserId,
-} from "../../../base.ts";
-import type { SearchQuery } from "./search/query.ts";
+  UserRef,
+} from "../../../../base.ts";
+import type { SearchQuery } from "../../project/search/query.ts";
 
 /** user information */
 export interface User {
@@ -20,11 +22,6 @@ export interface User {
 
   /** profile image URL */
   photo: string;
-}
-
-/** user reference information embedded in page JSON */
-export interface UserRef {
-  id: UserId;
 }
 
 /** user detailed information */
@@ -155,7 +152,7 @@ export interface PageBase extends Omit<BasePage, "commitId"> {
    */
   snapshotCount?: number;
 
-  /** 空リンクだと`false` */
+  /** `false` for non-persistent page templates such as non-existent titles in private projects */
   persistent: boolean;
 
   /** ページの行情報 */
@@ -213,7 +210,10 @@ export interface PersistentPage extends PageBase {
   linesCount: number;
 }
 
-/** a non-persistent page template returned for a non-existent title in a private project */
+/** a non-persistent page template returned for a non-existent title in a private project
+ *
+ * `id` and user fields may contain placeholder values.
+ */
 export interface NonPersistentPage extends PageBase {
   persistent: false;
 }
@@ -260,9 +260,9 @@ export interface RelatedPage extends
   descriptions?: string[];
 
   /**
-   * links1hopの場合：ページ内の全てのリンク
+   * links1hopの場合：ページ内の全てのリンク（小文字化済み）
    *
-   * links2hopの場合：ページ内の全てのリンクのうち、`Page.links`に含まれるリンク
+   * links2hopの場合：ページ内の全てのリンクのうち、`Page.linksLc`に含まれるリンク
    */
   linksLc: StringLc[];
 
@@ -314,4 +314,53 @@ export interface ProjectRelatedPage extends
 
   /** ページを編集したユーザー */
   users: UserRef[];
+}
+
+/** pagination information shared by page link APIs */
+export interface RelatedPagesPagination {
+  /** the maximum number of entries per page */
+  perPage: number;
+
+  /** the total number of entries */
+  total: number;
+
+  /** `true` if there are more pages */
+  hasNext: boolean;
+
+  /** cursor id for the next page. set to `null` if there are no more pages */
+  nextId: string | null;
+
+  /** `true` if the total number of entries exceeds `totalLimit` */
+  totalExceedsLimit: boolean;
+
+  /** upper limit of the total number of entries */
+  totalLimit: number;
+}
+
+/** query parameters for /api/pages/v2/:projectname/:title/links1hop, links2hop, and projectLinks1hop
+ *
+ * `search`, `op`, `followRename`, `perPage`, and `nextId` are used by links1hop and links2hop.
+ * `projects` is used by projectLinks1hop.
+ */
+export interface RelatedPagesQueryParams {
+  /** follow rename */
+  followRename?: boolean;
+
+  /** full-text search query */
+  search?: string;
+
+  /** search operator. `or` returns pages matching any word in `search`
+   *
+   * only `"or"` has been verified; other operators are not accepted
+   */
+  op?: "or";
+
+  /** the maximum number of entries per page */
+  perPage?: number;
+
+  /** cursor id for the next page */
+  nextId?: string;
+
+  /** project ids to search for external links. specify multiple `projects` parameters */
+  projects?: ProjectId[];
 }

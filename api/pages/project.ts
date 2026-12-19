@@ -1,5 +1,4 @@
-import type { BasePage } from "../../base.ts";
-import type { UserRef } from "./project/title.ts";
+import type { BasePage, UserRef } from "../../base.ts";
 
 /** the response type of https://scrpabox.io/api/pages/:projectname */
 export interface PageList {

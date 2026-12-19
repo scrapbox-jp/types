@@ -1,5 +1,5 @@
 import type { ProjectId, UnixTime, UserId } from "../../base.ts";
-import type { UserInfo } from "../pages/project/title.ts";
+import type { UserInfo } from "../pages/v2/project/title.ts";
 
 /** project information */
 export interface Project {

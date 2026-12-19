@@ -13,7 +13,7 @@ import type {
   ImageChange,
   InsertChange,
 } from "../change.ts";
-import type { User } from "../api/pages/project/title.ts";
+import type { User } from "../api/pages/v2/project/title.ts";
 import type { ProjectUpdatesStreamEvent } from "../stream-event.ts";
 
 export interface EmitEventMap {

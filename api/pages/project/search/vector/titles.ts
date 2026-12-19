@@ -1,5 +1,4 @@
-import type { UnixTime } from "../../../../../base.ts";
-import type { UserRef } from "../../title.ts";
+import type { UnixTime, UserRef } from "../../../../../base.ts";
 
 /** the response type of /api/pages/:projectname/search/vector/titles */
 export interface VectorSearchResult {

@@ -1,4 +1,4 @@
-import type { UserInfo } from "../pages/project/title.ts";
+import type { UserInfo } from "../pages/v2/project/title.ts";
 
 /** the response type of https://scrapbox.io/api/users/me */
 export type UserResponse = GuestUser | MemberUser;
