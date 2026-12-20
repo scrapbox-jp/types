@@ -1,22 +1,22 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** リンクつき動画埋め込み */
+/** Video embed with link */
 export interface VideoLink {
   type: "videoLink";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: VideoLinkUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされたファイルのときのみ生える
+   * This property only exists when the file is a file uploaded to Scrapbox
    */
   fileId?: string;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * {@linkcode VideoLinkUnit.video}と{@linkcode VideoLinkUnit.link}がscrapboxにuploadされたfilesだったとき、そのidが格納される
+   * Holds the ID when both {@linkcode VideoLinkUnit.video} and {@linkcode VideoLinkUnit.link} are files uploaded to Scrapbox
    */
   fileIds: [] | [string] | [string, string];
 

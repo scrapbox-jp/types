@@ -1,11 +1,11 @@
 import type { Unit } from "./unit.ts";
 import type { Node, NodeWithoutIndent } from "./node.ts";
 
-/** 引用記法 */
+/** Quote notation */
 export interface Quote {
   type: "quote";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: QuoteUnit;
 
   /** nodes contained inside */

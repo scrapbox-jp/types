@@ -1,8 +1,8 @@
 import type { BracketUnit } from "./unit.ts";
 
-/** リンク記法
+/** Link notation
  *
- * 以下の形式が対象
+ * The following formats are supported
  *
  * - `[aaa]`
  * - `[aaa#id]`
@@ -14,7 +14,7 @@ import type { BracketUnit } from "./unit.ts";
 export interface Link {
   type: "link";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit:
     | InternalLinkUnit
     | InternalLinkUnitWithLineId

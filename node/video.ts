@@ -1,16 +1,16 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** 動画埋め込み */
+/** Video embed */
 export interface Video {
   type: "video";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: BracketUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされた動画ファイルのときのみ生える
+   * This property only exists when the file is a video file uploaded to Scrapbox
    */
   fileId?: string;
 

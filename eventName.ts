@@ -2,11 +2,11 @@
  *
  * | Event | Description |
  * | ------ | ----------- |
- * | lines:changed | 今開いているページの文章が変更された |
- * | page:changed | 別のページに遷移した |
- * | layout:changed | 別の種類のページに遷移した |
- * | project:changed | 別のprojectに遷移した |
- * | infobox:changed | infoboxが更新された |
+ * | lines:changed | The text of the currently open page was changed |
+ * | page:changed | Navigated to a different page |
+ * | layout:changed | Navigated to a different type of page |
+ * | project:changed | Navigated to a different project |
+ * | infobox:changed | The infobox was updated |
  */
 export type eventName =
   | "lines:changed"

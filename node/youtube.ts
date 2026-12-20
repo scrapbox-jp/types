@@ -1,11 +1,11 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** Youtube埋め込み */
+/** YouTube embed */
 export interface Youtube {
   type: "youtube";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: YoutubeUnit | YoutubeShortUnit | YoutubeListUnit | YoutubeLiveUnit;
 
   /** the same as `unit.content` */
@@ -36,7 +36,7 @@ export interface YoutubeLiveUnit extends YoutubeUnitBase {
 export interface YoutubeListUnit extends Omit<YoutubeUnitBase, "videoId"> {
   /** Youtube playlist ID
    *
-   * `/playlist?list=xxx`の形のURLのときのみ生える
+   * Only present when the URL has the form `/playlist?list=xxx`
    */
   listId: string;
   content: `http${"s" | ""}://${

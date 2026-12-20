@@ -1,11 +1,11 @@
 import type { PlainText } from "./plainText.ts";
 import type { Unit } from "./unit.ts";
 
-/** アイコン記法 */
+/** Icon notation */
 export interface Icon {
   type: "icon";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit:
     | IconUnit<false>
     | ProjectIconUnit<false>
@@ -16,11 +16,11 @@ export interface Icon {
   children: PlainText;
 }
 
-/** 強調アイコン記法 */
+/** Strong icon notation */
 export interface StrongIcon {
   type: "strong-icon";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit:
     | IconUnit<true>
     | ProjectIconUnit<true>

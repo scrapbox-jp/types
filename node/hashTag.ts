@@ -4,7 +4,7 @@ import type { Unit } from "./unit.ts";
 export interface HashTag {
   type: "hashTag";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: HashTagUnit;
 
   /** same as {@linkcode HashTagUnit.content} */

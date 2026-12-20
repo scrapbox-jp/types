@@ -23,23 +23,23 @@ export interface StrongGyazoLink {
 }
 
 export interface GyazoLinkUnit extends BracketUnit {
-  /** 画像のURL */
+  /** Image URL */
   gyazo: `http${"s" | ""}://${`${string}.` | ""}gyazo.com/${string}${
     | `.${string}`
     | "/raw"
     | ""}`;
 
-  /** 埋め込まれたリンクのURL */
+  /** URL of the embedded link */
   link: string;
 }
 
 export interface StrongGyazoLinkUnit extends DoubleBracketUnit {
-  /** 画像のURL */
+  /** Image URL */
   gyazo: `http${"s" | ""}://${`${string}.` | ""}gyazo.com/${string}${
     | `.${string}`
     | "/raw"
     | ""}`;
 
-  /** 埋め込まれたリンクのURL */
+  /** URL of the embedded link */
   link: string;
 }

@@ -1,11 +1,11 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** Anchor埋め込み */
+/** Anchor embed */
 export interface Anchor {
   type: "anchor-fm";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: AnchorUnit;
 
   /** the same as `unit.content` */

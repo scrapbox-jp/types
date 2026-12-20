@@ -1,16 +1,16 @@
 import type { BracketUnit, DoubleBracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** 画像記法 */
+/** Image notation */
 export interface Image {
   type: "image";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: BracketUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされた画像ファイルのときのみ生える
+   * This property only exists when the file is an image file uploaded to Scrapbox
    */
   fileId?: string;
 
@@ -18,16 +18,16 @@ export interface Image {
   children: PlainText;
 }
 
-/** 強調画像記法 */
+/** Strong image notation */
 export interface StrongImage {
   type: "strongImage";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: DoubleBracketUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされた画像ファイルのときのみ生える
+   * This property only exists when the file is an image file uploaded to Scrapbox
    */
   fileId?: string;
 

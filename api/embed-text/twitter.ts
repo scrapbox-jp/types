@@ -1,11 +1,11 @@
 /** the response type of /api/embed-text/twitter */
 export interface TweetInfo {
-  /** Tweet本文 */
+  /** Tweet body text */
   description?: string;
 
-  /** Tweet投稿者の表示名 */
+  /** Display name of the Tweet author */
   screenName: string;
 
-  /** Tweetに添付された画像 */
+  /** Images attached to the Tweet */
   images: string[];
 }

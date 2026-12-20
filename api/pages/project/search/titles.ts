@@ -6,6 +6,6 @@ export interface SearchedTitle
   /** thumbnail URL */
   image?: string;
 
-  /** ページ内のリンク */
+  /** Links in the page */
   links: string[];
 }

@@ -27,22 +27,22 @@ export type Line =
   } | {
     cli: Cli;
   } | {
-    /** 番号付きリストのときのみ生える */
+    /** Only present for numbered lists */
     numberList?: {
-      /** 番号の長さ */
+      /** Length of the number */
       digit: number;
     };
 
-    /** 数式を含む行のときのみ生える */
+    /** Only present for lines containing a formula */
     formulaLine?: true;
 
-    /** 画像を並べているときのみ生える */
+    /** Only present when images are arranged side by side */
     numberOfImages?: number;
 
-    /** 引用文のときのみ生える */
+    /** Only present for quotations */
     quoteLine?: true;
 
-    /** 中に含まれるnodes */
+    /** Nodes contained inside */
     get nodes(): Node | NodeWithoutIndent[];
   });
 
@@ -78,18 +78,18 @@ export interface TableBlock extends Block {
   cells: string[];
 }
 
-/** Helpfeel記法 */
+/** Helpfeel notation */
 export interface Helpfeel {
   prefix: "?";
 
-  /** Helpfeel本文 */
+  /** Helpfeel body text */
   entry: string;
 }
 
-/** Command Line記法 */
+/** Command Line notation */
 export interface Cli {
   prefix: "$" | "%";
 
-  /** Command Line本文 */
+  /** Command Line body text */
   command: string;
 }

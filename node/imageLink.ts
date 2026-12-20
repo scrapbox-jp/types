@@ -1,22 +1,22 @@
 import type { BracketUnit, DoubleBracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** リンク付き画像記法 */
+/** Image link notation */
 export interface ImageLink {
   type: "imageLink";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: ImageLinkUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * {@linkcode ImageLinkUnit.image}と{@linkcode ImageLinkUnit.link}がscrapboxにuploadされたfilesだったとき、そのidが格納される
+   * Holds the ID when both {@linkcode ImageLinkUnit.image} and {@linkcode ImageLinkUnit.link} are files uploaded to Scrapbox
    */
   fileIds: [] | [string] | [string, string];
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyは{@linkcode ImageLinkUnit.image}がscrapboxにuploadされたfileだったときのみ生える
+   * This property only exists when {@linkcode ImageLinkUnit.image} is a file uploaded to Scrapbox
    */
   fileId?: string;
 
@@ -24,22 +24,22 @@ export interface ImageLink {
   children: PlainText;
 }
 
-/** リンク付き強調画像記法 */
+/** Strong image link notation */
 export interface StrongImageLink {
   type: "strongImageLink";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: StrongImageLinkUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * {@linkcode StrongImageLinkUnit.image}と{@linkcode StrongImageLinkUnit.link}がscrapboxにuploadされたfilesだったとき、そのidが格納される
+   * Holds the ID when both {@linkcode StrongImageLinkUnit.image} and {@linkcode StrongImageLinkUnit.link} are files uploaded to Scrapbox
    */
   fileIds: [] | [string] | [string, string];
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyは{@linkcode StrongImageLinkUnit.image}がscrapboxにuploadされたfileだったときのみ生える
+   * This property only exists when {@linkcode StrongImageLinkUnit.image} is a file uploaded to Scrapbox
    */
   fileId?: string;
 
@@ -48,17 +48,17 @@ export interface StrongImageLink {
 }
 
 export interface ImageLinkUnit extends BracketUnit {
-  /** 画像のURL */
+  /** Image URL */
   image: string;
 
-  /** 埋め込まれたリンクのURL */
+  /** URL of the embedded link */
   link: string;
 }
 
 export interface StrongImageLinkUnit extends DoubleBracketUnit {
-  /** 画像のURL */
+  /** Image URL */
   image: string;
 
-  /** 埋め込まれたリンクのURL */
+  /** URL of the embedded link */
   link: string;
 }

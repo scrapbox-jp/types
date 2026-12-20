@@ -3,11 +3,11 @@ import type { FoundPage, SearchResult } from "./query.ts";
 /** the response type of /api/pages/:projectname/search/files */
 export interface FileSearchResult
   extends Omit<SearchResult, "field" | "pages"> {
-  /** 見つかったページ */
+  /** Pages found */
   pages: FoundPageByFile[];
 }
 
-/** /api/pages/:projectname/search/files で見つかったページ */
+/** A page found by /api/pages/:projectname/search/files */
 export interface FoundPageByFile extends FoundPage {
   file: string;
 }
