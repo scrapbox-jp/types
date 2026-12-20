@@ -3,12 +3,12 @@ import type { Unit } from "./unit.ts";
 /** raw URL */
 export interface Url {
   type: "url";
-  /** 構文解析結果 */
+  /** Parse result */
   unit: UrlUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされたファイルのときのみ生える
+   * This property only exists when the file is a file uploaded to Scrapbox
    */
   fileId?: string;
 

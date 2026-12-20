@@ -1,11 +1,11 @@
 import type { Unit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** コード記法 */
+/** Code notation */
 export interface Code {
   type: "code";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: CodeUnit;
 
   /** the same as `unit.content` */

@@ -140,61 +140,61 @@ export type TranslationLanguage =
  * `commitId`, `charsCount`, and `linesCount` only exist on persistent pages.
  */
 export interface PageBase extends Omit<BasePage, "commitId"> {
-  /** APIを叩いたuserの最終アクセス日時。
+  /** Last access time of the user who called the API.
    *
-   * おそらくこの値を元にテロメアの未読/既読の判別をしている
+   * Telescope presumably uses this value to determine read/unread status
    */
   lastAccessed: UnixTime | null;
 
-  /** 生成されたPage historyの数
+  /** Number of generated page histories
    *
-   * 一部のプロジェクトでは省略される
+   * Omitted in some projects
    */
   snapshotCount?: number;
 
   /** `false` for non-persistent page templates such as non-existent titles in private projects */
   persistent: boolean;
 
-  /** ページの行情報 */
+  /** Line information of the page */
   lines: BaseLine[];
 
-  /** ページ内のリンク */
+  /** Links in the page */
   links: string[];
 
-  /** ページ内のリンク（小文字化済み） */
+  /** Links in the page (lowercased) */
   linksLc: StringLc[];
 
-  /** ページ内の外部プロジェクトリンク */
+  /** Links to external projects in the page */
   projectLinks: string[];
 
-  /** ページ内の外部プロジェクトリンク（小文字化済み） */
+  /** Links to external projects in the page (lowercased) */
   projectLinksLc: StringLc[];
 
-  /** ページ内のアイコン */
+  /** Icons in the page */
   icons: string[];
 
-  /** ページ内のアイコン（小文字化済み） */
+  /** Icons in the page (lowercased) */
   iconsLc: StringLc[];
 
   helpfeels: string[];
 
-  /** ページ内に含まれる、scrapbox.ioにアップロードしたファイルのfile id */
+  /** File IDs of files uploaded to scrapbox.io contained in the page */
   files: string[];
 
-  /** Infoboxの定義。Infoboxがない場合は空配列 */
+  /** Infobox definition. An empty array if there is no Infobox. */
   infoboxDefinition: string[];
 
   infoboxResult: InfoboxResult[];
 
   infoboxDisableLinks: string[];
 
-  /** ページを作成したユーザー */
+  /** User who created the page */
   user: UserRef | null;
 
-  /** 最後にページを更新したユーザー */
+  /** User who last updated the page */
   lastUpdateUser: UserRef | null;
 
-  /** ページを編集したユーザー */
+  /** Users who edited the page */
   users: UserRef[];
 }
 
@@ -260,9 +260,9 @@ export interface RelatedPage extends
   descriptions?: string[];
 
   /**
-   * links1hopの場合：ページ内の全てのリンク（小文字化済み）
+   * For links1hop: all links in the page (lowercased)
    *
-   * links2hopの場合：ページ内の全てのリンクのうち、`Page.linksLc`に含まれるリンク
+   * For links2hop: links among all links in the page that are included in `Page.linksLc`
    */
   linksLc: StringLc[];
 
@@ -274,19 +274,19 @@ export interface RelatedPage extends
 
   charsCount: number;
 
-  /** ページを作成したユーザー */
+  /** User who created the page */
   user: UserRef | null;
 
-  /** 最後にページを更新したユーザー */
+  /** User who last updated the page */
   lastUpdateUser: UserRef | null;
 
-  /** ページを編集したユーザー */
+  /** Users who edited the page */
   users: UserRef[];
 
   search?: SearchQuery;
 }
 
-/** 外部プロジェクトの関連ページ */
+/** Related pages in external projects */
 export interface ProjectRelatedPage extends
   Pick<
     BasePage,
@@ -306,13 +306,13 @@ export interface ProjectRelatedPage extends
   /** project name */
   projectName: string;
 
-  /** ページを作成したユーザー */
+  /** User who created the page */
   user: UserRef | null;
 
-  /** 最後にページを更新したユーザー */
+  /** User who last updated the page */
   lastUpdateUser: UserRef | null;
 
-  /** ページを編集したユーザー */
+  /** Users who edited the page */
   users: UserRef[];
 }
 

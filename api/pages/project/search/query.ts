@@ -2,19 +2,19 @@ import type { PageId } from "../../../../base.ts";
 
 /** the response type of /api/pages/:projectname/search/query */
 export interface SearchResult {
-  /** 検索したprojectの名前 */
+  /** Name of the searched project */
   projectName: string;
 
   /** search string */
   searchQuery: string;
 
-  /** 検索語句 */
+  /** Search terms */
   query: SearchQuery;
 
-  /** 検索件数の上限 */
+  /** Maximum number of search results */
   limit: number;
 
-  /** 検索件数 */
+  /** Number of search results */
   count: number;
 
   /** `true` if a title with exact match to the search string is found */
@@ -22,14 +22,14 @@ export interface SearchResult {
 
   field: "title" | "helpfeels" | "lines";
 
-  /** 全文検索エンジンの名前 */
+  /** Name of the full-text search engine */
   backend: string;
 
-  /** 見つかったページ */
+  /** Pages found */
   pages: FoundPage[];
 }
 
-/** /api/pages/:projectname/search/query で見つかったページ */
+/** A page found by /api/pages/:projectname/search/query */
 export interface FoundPage {
   id: PageId;
 
@@ -38,25 +38,25 @@ export interface FoundPage {
 
   /** page thumbnail
    *
-   * 無いときは空文字が入る
+   * Is an empty string if absent
    */
   image: string;
 
-  /** 検索語句の中で、このページに含まれている語句 */
+  /** Terms from the search query that are contained in this page */
   words: string[];
 
-  /** 検索語句に一致した行
+  /** Lines matching the search query
    *
-   * タイトル行のみが一致した場合は、検索語句の有無にかかわらずその次の行のみが入る
+   * If only the title line matches, only the following line is included regardless of whether it contains the search terms
    */
   lines: string[];
 }
 
-/** 検索クエリ */
+/** Search query */
 export interface SearchQuery {
-  /** AND検索に使う語句 */
+  /** Terms used for AND search */
   words: string[];
 
-  /** NOT検索に使う語句 */
+  /** Terms used for NOT search */
   excludes: string[];
 }

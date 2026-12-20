@@ -22,35 +22,35 @@ import type {
 
 /** the response type of /api/commits/:projectname/:pageid */
 export interface CommitsResponse {
-  /** 指定したページのcommits */
+  /** Commits of the specified page */
   commits: Commit[];
 }
 
-/** Scrapboxのページの編集commit */
+/** An edit commit of a Scrapbox page */
 export interface Commit {
   id: CommitId;
 
-  /** 一つ前のcommitのID
+  /** ID of the previous commit
    *
-   * 存在しないときは`null`になる
+   * Is `null` if it does not exist
    */
   parentId: CommitId | null;
 
   pageId: PageId;
 
-  /** commitの作成者 */
+  /** Commit author */
   userId: UserId;
 
-  /** commitの作成日時 */
+  /** Commit timestamp */
   created: UnixTime;
 
-  /** 変更内容 */
+  /** Changes */
   changes: Change[];
 
-  /** 詳細不明 */
+  /** Details unknown */
   kind: "page";
 }
-/** ページの変更内容 */
+/** Changes to the page */
 export type Change =
   | InsertChange
   | UpdateChange

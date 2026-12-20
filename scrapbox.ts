@@ -25,7 +25,7 @@ export interface ScrapboxBase<L extends Layout> extends EventEmitter {
   ai: AiViaUserScript;
 }
 
-/** {@linkcode scrapbox}に露出している`PageMenu`の型 */
+/** The type of `PageMenu` exposed on {@linkcode scrapbox} */
 export interface ExposedPageMenu {
   /** get a particular Page Menu
    *

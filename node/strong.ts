@@ -1,13 +1,13 @@
 import type { NodeInDecoration } from "./decoration.ts";
 import type { DoubleBracketUnit } from "./unit.ts";
 
-/** 強調記法 */
+/** Strong notation */
 export interface Strong {
   type: "strong";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: DoubleBracketUnit;
 
-  /** 中に含まれるNode */
+  /** Node contained inside */
   children: NodeInDecoration | NodeInDecoration[];
 }

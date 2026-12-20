@@ -13,11 +13,11 @@ export interface Project {
 
   loginStrategies: string[];
 
-  /** planの種類
+  /** Plan type
    *
-   * public projectの場合は`null`になる
+   * Is `null` for public projects
    *
-   * 古いprojectだとpropertyが生えていない
+   * Older projects do not have this property
    */
   plan?: string | null;
 

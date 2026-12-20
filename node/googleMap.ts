@@ -1,11 +1,11 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** Location記法 */
+/** Location notation */
 export interface GoogleMap {
   type: "location";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: GoogleMapUnit;
 
   /** the same as `unit.content` */
@@ -15,16 +15,16 @@ export interface GoogleMap {
 declare const unit: GoogleMapUnit;
 
 export interface GoogleMapUnit extends BracketUnit {
-  /** 緯度 */
+  /** Latitude */
   latitude: number;
 
-  /** 経度 */
+  /** Longitude */
   longitude: number;
 
-  /** 拡大レベル */
+  /** Zoom level */
   zoom: number;
 
-  /** 地点の名前 */
+  /** Name of the location */
   title?: string;
   content:
     | `${"N" | "S"}${number},${"E" | "W"}${number}${`,Z${number}` | ""}`

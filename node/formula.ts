@@ -1,10 +1,10 @@
 import type { BracketUnit } from "./unit.ts";
 
-/** 数式記法 */
+/** Formula notation */
 export interface Formula {
   type: "deco-formula";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: FormulaUnit;
 
   /** the same as `unit.content` */
@@ -14,7 +14,7 @@ export interface Formula {
 export interface FormulaUnit extends BracketUnit {
   /** KaTeX text
    *
-   * `content` から`$ `を外したもの
+   * The value of `content` with `$ ` removed
    */
   formula: string;
 

@@ -1,16 +1,16 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** 外部リンク記法 */
+/** External link notation */
 export interface UrlLink {
   type: "urlLink";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: UrlLinkUnit | UrlLinkWithTitleUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされたファイルのときのみ生える
+   * This property only exists when the file is a file uploaded to Scrapbox
    */
   fileId?: string;
 

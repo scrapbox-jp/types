@@ -4,7 +4,7 @@ import type { PageId, UnixTime } from "../../../base.ts";
 export interface PageSnapshotList {
   pageId: PageId;
 
-  /** 作成されているsnapshotsのtimestamp idのリスト */
+  /** List of timestamp IDs of the created snapshots */
   timestamps: SnapshotTimestamp[];
 }
 

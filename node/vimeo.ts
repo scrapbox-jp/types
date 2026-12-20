@@ -1,11 +1,11 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** Vimeo埋め込み */
+/** Vimeo embed */
 export interface Vimeo {
   type: "vimeo";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: VimeoUnit;
 
   /** the same as `unit.content` */
@@ -13,7 +13,7 @@ export interface Vimeo {
 }
 
 export interface VimeoUnit extends BracketUnit {
-  /** vimeoのvideo id */
+  /** Vimeo video ID */
   videoId: string;
 
   params: { h?: string };

@@ -1,11 +1,11 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** Spotify埋め込み */
+/** Spotify embed */
 export interface Spotify {
   type: "spotify";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: SpotifyUnit;
 
   /** the same as `unit.content` */

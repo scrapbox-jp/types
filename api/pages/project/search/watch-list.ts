@@ -6,26 +6,26 @@ export interface ProjectSearchResult {
   /** search string */
   searchQuery: string;
 
-  /** 検索語句 */
+  /** Search terms */
   query: SearchQuery;
 
-  /** 見つかったprojects */
+  /** Projects found */
   projects: FoundProject[];
 }
 
-/** /api/projects/search/query や /api/projects/search/watch-list で見つかったproject */
+/** A project found by /api/projects/search/query or /api/projects/search/watch-list */
 export interface FoundProject {
   _id: ProjectId;
 
   /** project name */
   name: string;
 
-  /** projectの表示名 */
+  /** Display name of the project */
   displayName: string;
 
   /** project favicon
    *
-   * 無いときは`null`が入るかproperty自体が存在しない
+   * Is `null` or the property itself is absent when unavailable
    */
   image?: string | null;
 }

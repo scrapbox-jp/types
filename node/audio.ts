@@ -1,16 +1,16 @@
 import type { BracketUnit } from "./unit.ts";
 import type { PlainText } from "./plainText.ts";
 
-/** 音声埋め込み */
+/** Audio embed */
 export interface Audio {
   type: "audio";
 
-  /** 構文解析結果 */
+  /** Parse result */
   unit: BracketUnit;
 
-  /** scrapboxにuploadされたfileのID
+  /** ID of a file uploaded to Scrapbox
    *
-   * このpropertyはscrapboxにuploadされた音声ファイルのときのみ生える
+   * This property only exists when the file is an audio file uploaded to Scrapbox
    */
   fileId?: string;
 
